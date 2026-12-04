@@ -32,6 +32,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.0"
         MACOSX_DEPLOYMENT_TARGET: "15.0"
+        INFOPLIST_KEY_CFBundleDisplayName: AppVolume
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
 schemes:
   AppVolumeApp:
     build:
