@@ -26,7 +26,7 @@ enum AppResolver {
         return NSWorkspace.shared.runningApplications
             .filter { $0.activationPolicy != .prohibited }
             .compactMap(\.bundleIdentifier)
-            .filter { id.hasPrefix($0) }
+            .filter { id == $0 || id.hasPrefix($0 + ".") }
             .max { $0.count < $1.count }
     }
 

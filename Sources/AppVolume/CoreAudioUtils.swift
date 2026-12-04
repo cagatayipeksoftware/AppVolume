@@ -23,7 +23,7 @@ enum CoreAudio {
         AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)
     }
 
-    static func scalar<T>(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector, default value: T) -> T {
+    static func scalar<T: BitwiseCopyable>(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector, default value: T) -> T {
         var addr = address(selector)
         var result = value
         var size = UInt32(MemoryLayout<T>.size)
