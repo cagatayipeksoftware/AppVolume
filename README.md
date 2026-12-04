@@ -66,6 +66,10 @@ swift test
 - Uygulama çalışırken izin geri alınırsa, sesi ayarlanmış uygulamalar AppVolume yeniden başlatılana kadar sessiz kalabilir.
 - Bir uygulama çalmaya başladığında, ses kısılmadan önceki ilk birkaç milisaniye tam seviyede duyulabilir (izin doğrulaması).
 
+## Gizlilik
+
+AppVolume hiçbir veri toplamaz, sesi kaydetmez ve internete bağlanmaz. Ayrıntılar: [PRIVACY.md](PRIVACY.md)
+
 ## Lisans
 
 MIT
