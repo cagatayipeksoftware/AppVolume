@@ -28,7 +28,7 @@ Her şey bu sürece özeldir. AppVolume kapanırsa ya da çökerse sistem bu yap
 ## Kurulum
 
 ```bash
-git clone https://github.com/<kullanıcı-adı>/AppVolume.git
+git clone https://github.com/cagatayipeksoftware/AppVolume.git
 cd AppVolume
 ./build.sh
 ```
