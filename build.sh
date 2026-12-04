@@ -8,7 +8,13 @@ APP=build/AppVolume.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp .build/release/AppVolume "$APP/Contents/MacOS/"
-cp Resources/Info.plist "$APP/Contents/"
+sed -e 's/$(PRODUCT_BUNDLE_IDENTIFIER)/com.cagatayipeksoftware.AppVolume/' \
+    -e 's/$(EXECUTABLE_NAME)/AppVolume/' -e 's/$(MARKETING_VERSION)/1.0/' \
+    -e 's/$(CURRENT_PROJECT_VERSION)/1/' -e 's/$(MACOSX_DEPLOYMENT_TARGET)/15.0/' \
+    Resources/Info.plist > "$APP/Contents/Info.plist"
+xcrun actool Resources/Assets.xcassets --compile "$APP/Contents/Resources" --platform macosx \
+    --minimum-deployment-target 15.0 --app-icon AppIcon --output-partial-info-plist /dev/null >/dev/null
+xattr -cr "$APP"
 codesign --force --sign - --entitlements Resources/AppVolume.entitlements "$APP"
 
 DEST="$HOME/Applications/AppVolume.app"

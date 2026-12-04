@@ -2,3 +2,6 @@
 .superpowers/
 *.app
 build/
+AppVolume.xcodeproj/xcuserdata/
+AppVolume.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/

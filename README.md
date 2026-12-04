@@ -11,11 +11,13 @@ A tiny macOS menu bar app for **per-app volume control**. No audio driver requir
 - Her uygulamanın ses ayarını hatırlar
 - Kulaklık ya da hoparlör değiştirince ayarlar yeni cihazda da geçerli olur
 - Chrome, Safari gibi tarayıcıların yardımcı süreçlerini tarayıcının kendi satırında toplar
-- Mac açılınca kendiliğinden başlar ("Girişte başlat")
+- İstersen Mac açılınca kendiliğinden başlar (ilk açılışta sorar)
 
 ## Nasıl çalışır
 
 macOS 14.2 ile gelen Core Audio **process tap** API'sini kullanır. Sesi ayarlanan uygulamanın çıkışı yakalanır, uygulamanın kendi sesi kapatılır ve yakalanan ses seçilen seviyede varsayılan çıkış cihazına gönderilir. %100'deki uygulamalara hiç dokunulmaz.
+
+macOS, ses kaydı izni reddedilmiş olsa bile tap'lenen uygulamanın sesini kapatır ve izni okumak için resmi bir API sunmaz. Bu yüzden her uygulama önce **sesi kapatılmadan** dinlenir. Gerçek ses gelmesi iznin verildiğini kanıtlar ve ancak o zaman ses kısılmaya başlanır. İzin yoksa uygulamanın sesine hiç dokunulmaz, menüde de bir uyarı gösterilir. Uygulama yalnızca Apple'ın resmi API'lerini kullanır ve sandbox içinde çalışır.
 
 Her şey bu sürece özeldir. AppVolume kapanırsa ya da çökerse sistem bu yapıları kaldırır ve uygulamaların sesi normale döner.
 
@@ -33,7 +35,11 @@ cd AppVolume
 ./build.sh
 ```
 
-`build.sh` uygulamayı derler, ad-hoc imzalar, `~/Applications/AppVolume.app` konumuna kurar ve başlatır.
+`build.sh` uygulamayı derler, sandbox ile ad-hoc imzalar, `~/Applications/AppVolume.app` konumuna kurar ve başlatır.
+
+### Xcode
+
+`AppVolume.xcodeproj` dosyası [XcodeGen](https://github.com/yonaskolb/XcodeGen) ile `project.yml`'den üretilir (`xcodegen generate`). Xcode'da **AppVolumeApp** şemasını seç, Signing & Capabilities bölümünden kendi takımını (Team) belirle, sonra Product → Archive.
 
 ## Testler
 
@@ -45,16 +51,20 @@ swift test
 
 | Yol | İçerik |
 |---|---|
-| `Sources/AppVolumeCore` | Test edilen mantık: ayarların saklanması, tap kararı, ses kazancı (gain) işleme, süreç gruplama |
+| `Sources/AppVolumeCore` | Test edilen mantık: ayarların saklanması, tap ve izin doğrulama kararları, ses kazancı (gain) işleme, süreç gruplama |
 | `Sources/AppVolume` | Core Audio bağlantısı, menü arayüzü (SwiftUI), girişte başlatma |
 | `Tests/AppVolumeCoreTests` | Birim testleri |
+| `Resources/` | Info.plist, entitlements, simge, gizlilik bildirimi |
+| `project.yml` | Xcode projesi tanımı (XcodeGen) |
 | `docs/` | Tasarım ve uygulama planı |
 
 ## Bilinen sınırlamalar
 
 - Ses %100'ün üzerine çıkarılamaz.
-- Ad-hoc imzalı olduğu için her yeniden derlemeden sonra macOS ses iznini tekrar isteyebilir.
-- İzin durumunu okumak ve yardımcı süreçleri doğru uygulamaya bağlamak için belgelenmemiş iki sistem fonksiyonu kullanılır (`TCCAccessPreflight`, `responsibility_get_pid_responsible_for_pid`). İleride bir macOS güncellemesi bunları değiştirebilir.
+- `build.sh` ile ad-hoc imzalı derlemelerde macOS ses iznini her yeniden derlemeden sonra tekrar isteyebilir.
+- Safari'nin sesi paylaşılan WebKit sürecinden gelir. Safari açıksa bu ses Safari'ye atfedilir.
+- Uygulama çalışırken izin geri alınırsa, sesi ayarlanmış uygulamalar AppVolume yeniden başlatılana kadar sessiz kalabilir.
+- Bir uygulama çalmaya başladığında, ses kısılmadan önceki ilk birkaç milisaniye tam seviyede duyulabilir (izin doğrulaması).
 
 ## Lisans
 
