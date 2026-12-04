@@ -5,3 +5,5 @@ build/
 AppVolume.xcodeproj/xcuserdata/
 AppVolume.xcodeproj/project.xcworkspace/xcuserdata/
 DerivedData/
+.DS_Store
+.swiftpm/xcode/xcuserdata/
