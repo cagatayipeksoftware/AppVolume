@@ -42,3 +42,17 @@ public func groupProcesses(_ procs: [AudioProcessInfo],
         .map { var a = $0; a.processObjectIDs.sort(); return a }
         .sorted { $0.bundleID < $1.bundleID }
 }
+
+/// Maps a helper process's bundle id to the running app it belongs to,
+/// e.g. "com.google.Chrome.helper" → "com.google.Chrome". Safari's audio
+/// comes from the shared "com.apple.WebKit.GPU" process, attributed to
+/// Safari when it is running.
+public func resolveHelperBundleID(_ processBundleID: String?, runningApps: [String]) -> String? {
+    guard let id = processBundleID else { return nil }
+    if id.hasPrefix("com.apple.WebKit.") {
+        return runningApps.contains("com.apple.Safari") ? "com.apple.Safari" : nil
+    }
+    return runningApps
+        .filter { id == $0 || id.hasPrefix($0 + ".") }
+        .max { $0.count < $1.count }
+}

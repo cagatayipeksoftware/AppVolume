@@ -5,12 +5,14 @@ import SwiftUI
 struct MenuView: View {
     @ObservedObject var model: MixerModel
     @State private var loginEnabled = LoginItem.isEnabled
+    @State private var loginAsked = LoginItem.hasAsked
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Uygulama Sesleri").font(.headline)
 
-            if model.permission != .granted { permissionBanner }
+            if !loginAsked { loginBanner }
+            if model.permission == .missing { permissionBanner }
 
             if model.apps.isEmpty {
                 Text("Şu an ses çıkaran uygulama yok")
@@ -29,7 +31,7 @@ struct MenuView: View {
 
             Toggle("Girişte başlat", isOn: Binding(
                 get: { loginEnabled },
-                set: { on in LoginItem.set(on); loginEnabled = LoginItem.isEnabled }
+                set: { on in LoginItem.set(on); loginEnabled = LoginItem.isEnabled; loginAsked = true }
             ))
             .toggleStyle(.checkbox)
             if LoginItem.status == .requiresApproval {
@@ -50,19 +52,27 @@ struct MenuView: View {
 
     private var permissionBanner: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(model.permission == .denied
-                 ? "Ses ayarlamak için \"Sistem Sesi Kaydı\" izni gerekli. İzin kapalı."
-                 : "Ses ayarlamak için \"Sistem Sesi Kaydı\" izni gerekli. Hiçbir şey kaydedilmez.")
+            Text("Sesi ayarlayabilmek için \"Sistem Sesi Kaydı\" izni gerekli. Ses yalnızca seviyesini değiştirmek için kullanılır, hiçbir şey kaydedilmez. İzin verene kadar uygulamaların sesine dokunulmaz.")
                 .font(.caption)
                 .fixedSize(horizontal: false, vertical: true)
-            if model.permission == .denied {
-                Button("Sistem Ayarları'nı aç") { AudioPermission.openSettings() }
-            } else {
-                Button("İzin ver") { model.requestPermission() }
-            }
+            Button("Sistem Ayarları'nı aç") { AppResolver.openPrivacySettings() }
         }
         .padding(8)
         .background(.yellow.opacity(0.15), in: RoundedRectangle(cornerRadius: 6))
+    }
+
+    private var loginBanner: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Mac açıldığında AppVolume otomatik başlasın mı?")
+                .font(.caption)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button("Evet") { LoginItem.set(true); loginEnabled = LoginItem.isEnabled; loginAsked = true }
+                Button("Hayır") { LoginItem.hasAsked = true; loginAsked = true }
+            }
+        }
+        .padding(8)
+        .background(.blue.opacity(0.1), in: RoundedRectangle(cornerRadius: 6))
     }
 }
 

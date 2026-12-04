@@ -30,3 +30,23 @@ import Testing
         #expect(apps.map(\.bundleID) == ["com.apple.Music", "com.spotify.client"])
     }
 }
+
+@Suite struct HelperResolutionTests {
+    let running = ["com.google.Chrome", "com.apple.Safari", "com.spotify.client", "com.apple.S"]
+
+    @Test func helperMapsToParent() {
+        #expect(resolveHelperBundleID("com.google.Chrome.helper", runningApps: running) == "com.google.Chrome")
+        #expect(resolveHelperBundleID("com.google.Chrome.helper.Renderer", runningApps: running) == "com.google.Chrome")
+    }
+    @Test func prefixNeedsDotBoundary() {
+        #expect(resolveHelperBundleID("com.apple.Siri", runningApps: running) == nil)
+    }
+    @Test func webKitMapsToSafariWhenRunning() {
+        #expect(resolveHelperBundleID("com.apple.WebKit.GPU", runningApps: running) == "com.apple.Safari")
+        #expect(resolveHelperBundleID("com.apple.WebKit.GPU", runningApps: ["com.spotify.client"]) == nil)
+    }
+    @Test func unknownOrMissingIsNil() {
+        #expect(resolveHelperBundleID("org.example.daemon", runningApps: running) == nil)
+        #expect(resolveHelperBundleID(nil, runningApps: running) == nil)
+    }
+}

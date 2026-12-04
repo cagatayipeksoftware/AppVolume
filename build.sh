@@ -9,7 +9,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp .build/release/AppVolume "$APP/Contents/MacOS/"
 cp Resources/Info.plist "$APP/Contents/"
-codesign --force --sign - "$APP"
+codesign --force --sign - --entitlements Resources/AppVolume.entitlements "$APP"
 
 DEST="$HOME/Applications/AppVolume.app"
 pkill -x AppVolume 2>/dev/null && sleep 1 || true

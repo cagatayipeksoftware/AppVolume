@@ -109,3 +109,22 @@ final class TestBuffers {
         for f in 0..<8 { #expect(output.sample(frame: f, channel: 0) == 0) }
     }
 }
+
+@Suite struct SignalDetectionTests {
+    @Test func zerosAreNoSignal() {
+        let input = TestBuffers(channels: [2], frames: 32)
+        #expect(containsSignal(input.list, from: 0) == false)
+    }
+    @Test func singleSampleIsSignal() {
+        let input = TestBuffers(channels: [2], frames: 32) { _, f, c in f == 20 && c == 1 ? 0.0001 : 0 }
+        #expect(containsSignal(input.list, from: 0))
+    }
+    @Test func deviceInputBeforeTapIsIgnored() {
+        let input = TestBuffers(channels: [1, 2], frames: 8) { b, _, _ in b == 0 ? 0.5 : 0 }
+        #expect(containsSignal(input.list, from: 1) == false)
+    }
+    @Test func emptyListIsNoSignal() {
+        let input = TestBuffers(channels: [], frames: 8)
+        #expect(containsSignal(input.list, from: 0) == false)
+    }
+}
