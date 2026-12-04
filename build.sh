@@ -12,6 +12,7 @@ sed -e 's/$(PRODUCT_BUNDLE_IDENTIFIER)/com.cagatayipeksoftware.AppVolume/' \
     -e 's/$(EXECUTABLE_NAME)/AppVolume/' -e 's/$(MARKETING_VERSION)/1.0/' \
     -e 's/$(CURRENT_PROJECT_VERSION)/1/' -e 's/$(MACOSX_DEPLOYMENT_TARGET)/15.0/' \
     Resources/Info.plist > "$APP/Contents/Info.plist"
+cp -R Resources/Localization/*.lproj "$APP/Contents/Resources/"
 xcrun actool Resources/Assets.xcassets --compile "$APP/Contents/Resources" --platform macosx \
     --minimum-deployment-target 15.0 --app-icon AppIcon --output-partial-info-plist /dev/null >/dev/null
 xattr -cr "$APP"

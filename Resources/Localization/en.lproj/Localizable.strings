@@ -1,0 +1,22 @@
+/* Menu title */
+"Uygulama Sesleri" = "App Volumes";
+"Şu an ses çıkaran uygulama yok" = "No apps are playing sound right now";
+"Girişte başlat" = "Launch at login";
+"Sistem Ayarları'nda onayla…" = "Approve in System Settings…";
+"Hepsini sıfırla" = "Reset all";
+"Çık" = "Quit";
+
+/* Permission banner */
+"Sesi ayarlayabilmek için \"Sistem Sesi Kaydı\" izni gerekli. Ses yalnızca seviyesini değiştirmek için kullanılır, hiçbir şey kaydedilmez. İzin verene kadar uygulamaların sesine dokunulmaz." = "AppVolume needs the \"System Audio Recording\" permission to change volumes. Audio is only used to change its level and nothing is ever recorded. Until you allow it, no app's audio is touched.";
+"Sistem Ayarları'nı aç" = "Open System Settings";
+
+/* Login banner */
+"Mac açıldığında AppVolume otomatik başlasın mı?" = "Start AppVolume automatically when your Mac starts?";
+"Evet" = "Yes";
+"Hayır" = "No";
+
+/* App row */
+"Sesi aç" = "Unmute";
+"Sessize al" = "Mute";
+"Sessiz" = "Muted";
+"%%%lld" = "%lld%%";

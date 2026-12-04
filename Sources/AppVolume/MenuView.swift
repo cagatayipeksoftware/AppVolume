@@ -106,14 +106,20 @@ private struct AppRow: View {
                             .frame(width: 18)
                     }
                     .buttonStyle(.borderless)
-                    .help(s.muted ? "Sesi aç" : "Sessize al")
+                    .help(s.muted ? Text("Sesi aç") : Text("Sessize al"))
                     Slider(value: Binding(
                         get: { Double(s.volume) },
                         set: { model.setVolume(Float($0), for: app.bundleID) }
                     ), in: 0...1)
                     .controlSize(.small)
                     .disabled(s.muted)
-                    Text(s.muted ? "Sessiz" : "%\(Int((s.volume * 100).rounded()))")
+                    Group {
+                        if s.muted {
+                            Text("Sessiz")
+                        } else {
+                            Text("%\(Int((s.volume * 100).rounded()))")  // localized: "%lld%%" in English
+                        }
+                    }
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
                         .frame(width: 42, alignment: .trailing)

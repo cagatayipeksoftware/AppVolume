@@ -1,0 +1,16 @@
+/* Turkish is the source language: keys are the Turkish strings. */
+"Uygulama Sesleri" = "Uygulama Sesleri";
+"Şu an ses çıkaran uygulama yok" = "Şu an ses çıkaran uygulama yok";
+"Girişte başlat" = "Girişte başlat";
+"Sistem Ayarları'nda onayla…" = "Sistem Ayarları'nda onayla…";
+"Hepsini sıfırla" = "Hepsini sıfırla";
+"Çık" = "Çık";
+"Sesi ayarlayabilmek için \"Sistem Sesi Kaydı\" izni gerekli. Ses yalnızca seviyesini değiştirmek için kullanılır, hiçbir şey kaydedilmez. İzin verene kadar uygulamaların sesine dokunulmaz." = "Sesi ayarlayabilmek için \"Sistem Sesi Kaydı\" izni gerekli. Ses yalnızca seviyesini değiştirmek için kullanılır, hiçbir şey kaydedilmez. İzin verene kadar uygulamaların sesine dokunulmaz.";
+"Sistem Ayarları'nı aç" = "Sistem Ayarları'nı aç";
+"Mac açıldığında AppVolume otomatik başlasın mı?" = "Mac açıldığında AppVolume otomatik başlasın mı?";
+"Evet" = "Evet";
+"Hayır" = "Hayır";
+"Sesi aç" = "Sesi aç";
+"Sessize al" = "Sessize al";
+"Sessiz" = "Sessiz";
+"%%%lld" = "%%%lld";

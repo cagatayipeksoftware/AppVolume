@@ -12,6 +12,7 @@ A tiny macOS menu bar app for **per-app volume control**. No audio driver requir
 - Kulaklık ya da hoparlör değiştirince ayarlar yeni cihazda da geçerli olur
 - Chrome, Safari gibi tarayıcıların yardımcı süreçlerini tarayıcının kendi satırında toplar
 - İstersen Mac açılınca kendiliğinden başlar (ilk açılışta sorar)
+- Türkçe ve İngilizce arayüz (Mac’in diline göre)
 
 ## Nasıl çalışır
 
