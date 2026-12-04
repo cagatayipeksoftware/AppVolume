@@ -17,7 +17,7 @@ final class MixerModel: ObservableObject {
     @Published private(set) var permission: Permission = .unknown
     @Published private(set) var lastError: String?
 
-    private let store = VolumeStore()
+    private let store: VolumeStore
     private var taps: [String: AppTap] = [:]
     private var failedAt: [String: Date] = [:]
     private var playingSince: [String: Date] = [:]
@@ -32,6 +32,7 @@ final class MixerModel: ObservableObject {
     private static let verifyRetryInterval: TimeInterval = 5
 
     private init() {
+        store = VolumeStore()
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
             Task { @MainActor in MixerModel.shared.refresh() }
@@ -40,6 +41,18 @@ final class MixerModel: ObservableObject {
             Task { @MainActor in MixerModel.shared.refresh() }
         }
     }
+
+    #if DEBUG
+    /// Static model for rendering App Store screenshots: no engine, no timer.
+    init(demoApps: [(id: String, setting: AppSetting, playing: Bool)], permission: Permission, names: [String: String] = [:]) {
+        let suite = "AppVolumeDemo-\(UUID().uuidString)"
+        store = VolumeStore(defaults: UserDefaults(suiteName: suite)!)
+        for app in demoApps { store.set(app.setting, for: app.id) }
+        apps = demoApps.map { AudioApp(bundleID: $0.id, processObjectIDs: [], isPlaying: $0.playing) }
+        self.permission = permission
+        self.names = names
+    }
+    #endif
 
     // MARK: UI accessors
 
@@ -94,6 +107,7 @@ final class MixerModel: ObservableObject {
     }
 
     func refresh() {
+        guard timer != nil else { return }  // demo model
         let device = CoreAudio.defaultOutputDevice()
         if device != outputDevice { outputDevice = device }
 

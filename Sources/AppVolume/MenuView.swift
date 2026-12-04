@@ -4,8 +4,17 @@ import SwiftUI
 
 struct MenuView: View {
     @ObservedObject var model: MixerModel
-    @State private var loginEnabled = LoginItem.isEnabled
-    @State private var loginAsked = LoginItem.hasAsked
+    @State private var loginEnabled: Bool
+    @State private var loginAsked: Bool
+
+    private let live: Bool
+
+    init(model: MixerModel, loginEnabled: Bool = LoginItem.isEnabled, loginAsked: Bool = LoginItem.hasAsked, live: Bool = true) {
+        self.model = model
+        self.live = live
+        _loginEnabled = State(initialValue: loginEnabled)
+        _loginAsked = State(initialValue: loginAsked)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -47,7 +56,11 @@ struct MenuView: View {
         }
         .padding(14)
         .frame(width: 320)
-        .onAppear { loginEnabled = LoginItem.isEnabled; model.refresh() }
+        .onAppear {
+            guard live else { return }
+            loginEnabled = LoginItem.isEnabled
+            model.refresh()
+        }
     }
 
     private var permissionBanner: some View {
